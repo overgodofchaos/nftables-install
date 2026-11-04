@@ -41,7 +41,7 @@ for cmd in iptables ip6tables iptables-nft ip6tables-nft iptables-legacy ip6tabl
 done
 
 # Docker
-[[ ! -f "/etc/docker/daemon.json" ]]; then
+if [[ ! -f "/etc/docker/daemon.json" ]]; then
     cp "${SCRIPT_DIR}/docker-daemon.json" "/etc/docker/daemon.json"
 else
     jq '.firewall-backend = "nftables"' /etc/docker/daemon.json > tmp.json && mv tmp.json /etc/docker.daemon.json
