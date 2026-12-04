@@ -42,7 +42,7 @@ done
 
 # Docker
 if [[ ! -f "/etc/docker/daemon.json" ]]; then
-    mkdir -p /etc/docker/daemon.json
+    mkdir -p /etc/docker
     cp "${SCRIPT_DIR}/docker-daemon.json" "/etc/docker/daemon.json"
 else
     jq '.firewall-backend = "nftables"' /etc/docker/daemon.json > tmp.json && mv tmp.json /etc/docker.daemon.json
